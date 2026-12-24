@@ -69,7 +69,7 @@ public class OtlpPipelineStressTest {
   @Container
   public static GenericContainer<?> collectorContainer =
       new GenericContainer<>(
-              DockerImageName.parse("ghcr.io/open-telemetry/opentelemetry-java/otel-collector"))
+              DockerImageName.parse("otel/opentelemetry-collector-contrib:0.87.0"))
           .withImagePullPolicy(PullPolicy.alwaysPull())
           .withNetwork(network)
           .withNetworkAliases("otel-collector")

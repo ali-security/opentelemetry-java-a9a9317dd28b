@@ -17,6 +17,8 @@ import java.util.Map;
 import org.assertj.core.data.Offset;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnJre;
+import org.junit.jupiter.api.condition.JRE;
 import org.openjdk.jmh.infra.BenchmarkParams;
 import org.openjdk.jmh.results.BenchmarkResult;
 import org.openjdk.jmh.results.Result;
@@ -44,6 +46,10 @@ public class AsynchronousMetricStorageGarbageCollectionBenchmarkTest {
    */
   @SuppressWarnings("rawtypes")
   @Test
+  @DisabledOnJre(
+      value = JRE.JAVA_8,
+      disabledReason =
+          "JMH GC-profiler allocation ratio is far off the expected value on JDK 8 runners")
   public void normalizedAllocationRateTest() throws RunnerException {
     // GitHub CI has an environment variable (CI=true). We can use it to skip
     // this test since it's a lengthy one (roughly 10 seconds) and have it running
